@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/favicon.ico" />
+    <!-- Preload is necessary because we show these images when we disconnect from the server,
+    but at that point we cannot load these images from the server -->
+    <link rel="preload" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/gradient-yHQUC_QB.png" as="image" />
+    <link rel="preload" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/noise-60BoTA8O.png" as="image" />
+    <!-- Preload the fonts -->
+    <link rel="preload" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/Lora-VariableFont_wght-B2ootaw-.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/PTSans-Regular-CxL0S8W7.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/PTSans-Bold-D9fedIX3.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/FiraMono-Regular-BTCkDNvf.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/FiraMono-Medium-DU3aDxX5.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/FiraMono-Bold-CLVRCuM9.ttf" as="font" crossorigin="anonymous" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="a marimo app" />
+    <link rel="apple-touch-icon" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/apple-touch-icon.png" />
+    <link rel="manifest" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/manifest.json" />
+
+    <script data-marimo="true">
+      function __resizeIframe(obj) {
+        var scrollbarHeight = 20; // Max between windows, mac, and linux
+
+        function setHeight() {
+          // Guard against race condition where iframe isn't ready
+          if (!obj.contentWindow?.document?.documentElement) {
+            return;
+          }
+          var element = obj.contentWindow.document.documentElement;
+          // If there is no vertical scrollbar, we don't need to resize the iframe
+          if (element.scrollHeight === element.clientHeight) {
+            return;
+          }
+
+          // Create a new height that includes the scrollbar height if it's visible
+          var hasHorizontalScrollbar = element.scrollWidth > element.clientWidth;
+          var newHeight = element.scrollHeight + (hasHorizontalScrollbar ? scrollbarHeight : 0);
+
+          // Only update the height if it's different from the current height
+          if (obj.style.height !== `${newHeight}px`) {
+            obj.style.height = `${newHeight}px`;
+          }
+        }
+
+        // Resize the iframe to the height of the content and bottom scrollbar height
+        setHeight();
+
+        // Resize the iframe when the content changes
+        const resizeObserver = new ResizeObserver((entries) => {
+          setHeight();
+        });
+        // Only observe if iframe content is ready
+        if (obj.contentWindow?.document?.body) {
+          resizeObserver.observe(obj.contentWindow.document.body);
+        }
+      }
+    </script>
+    <marimo-filename hidden>lab3_4.py</marimo-filename>
+    <!-- TODO(Trevor): Legacy, required by VS Code plugin. Remove when plugin is updated (see marimo/server/_templates/template.py) -->
+    <marimo-version data-version="{{ version }}" hidden></marimo-version>
+    <marimo-user-config data-config="{{ user_config }}" hidden></marimo-user-config>
+    <marimo-server-token data-token="{{ server_token }}" hidden></marimo-server-token>
+    <!-- /TODO -->
+    <title>lab3 4</title>
+    <script type="module" crossorigin crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/index-Bby4ubuq.js"></script>
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/preload-helper-BnutJmlU.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/chunk-DZLz74EQ.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/react-cj45iF1i.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/compiler-runtime-bbSa6V1W.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/jsx-runtime-DmpivWpf.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/useEventListener-DVwjxFkt.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/react-dom-BjyRIiB0.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/Combination-ChP9ffHH.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/clsx-BlAkgCmw.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/cn-BaXqCYqP.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/menu-items-DwJgssBv.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/hotkeys-jCLisiwR.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/button-DCB7VoVL.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dist-CLwJsV2W.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/createLucideIcon-DbfgBYhq.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/check-DqnGmZZE.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/select-BkT3QHmw.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/multi-map-DOgPLTwj.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/chevron-right-Bu29x-gp.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dropdown-menu-CN5aVh8R.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/tooltip-fQCr9gxe.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/_Uint8Array-D5Z9rM2X.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/_getTag-CVRrQL_Q.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/_baseIsEqual-CVFfFJm2.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/jotai-C7U7c6dd.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/invariant-D5a0EE05.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/isArrayLikeObject-DKyJYtr8.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/merge-Dvc5opZF.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/zod-U2NFpcFA.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/utils-GFT-p9ER.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/requests-CftYh9v2.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/once-C5bmD4W5.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/toDate-CbcWqY6f.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/_baseSlice-BWZ0PeaJ.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/_arrayMap-DQI2GUNb.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/isSymbol-xTSywenE.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/toString-CBnct2wx.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/_hasUnicode-3DIK_jNi.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/upperFirst-CBQfDRod.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/capitalize-CBqvgOfA.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/ai-model-dropdown-6fVxZc7s.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/badge-Dlbidp5Z.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/use-toast-BBrPeu2N.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/constants-CEISdYm1.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/Deferred-NfAvvkGM.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/config-CULm_ZjE.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/uuid-D0hUC3Qw.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/key-CaC9xuXQ.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/connection-DOETP_K0.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/useLifecycle-DiLWmtpP.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/useNonce-DJX1XgWY.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/capabilities-MLRWIHmO.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/createReducer-CTvsuJZY.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dist-C6GW8SWp.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dist-0FJpM7wG.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dist-BFSjfL-I.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dist-BrS3KFEl.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dist-DvTgOH5F.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dist-CZkQ2hcE.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dist-DrAMGx2E.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dist-YP2XXp1Z.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dist-CvIoRIOp.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/stex-xveX5l_T.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/cjs-Ck8KMDI1.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/_baseProperty-c4IQJQis.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/toNumber-CTOPJrpu.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/now-BXqTLlmI.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/debounce-BUM2losY.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/toInteger-Bor4StOs.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/type-CnQq0uaD.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/marked.esm-BV7g2d65.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/main-ChjX94eX.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/cells-D2eha_-B.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/kbd-f3Vl6KVv.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/renderShortcut-WvNIumsP.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/useEvent-2G6_06QI.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/useDeleteCell-BBvlHSmp.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/lazy-DGC5ohlw.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/defaultLocale-CNK_a8Z2.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/precisionRound-B2LwJfpR.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/defaultLocale-Mn032I1s.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/vega-loader.browser-BVwjVCQc.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/tooltip-CJwdMp1K.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/ErrorBoundary-Bu1xrDr8.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/alert-dialog-81myxzgR.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dialog-B0ZQRYmN.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/useDebounce-88MnHfxr.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/numbers-Da0UyJ4q.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/SSRProvider-BufkqsXB.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/context-CmoHMC3k.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/useNumberFormatter-BCRD3Xiy.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/usePress-BJP5uSM9.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/input-BYmR6HBp.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/ImperativeModal-wjVZ4eQS.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/cell-link-C_YhUpui.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/alert-Uyjokbhs.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/links-L8RfsBvj.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/state-HLf_9r-5.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/MarimoErrorOutput-CAtwsmR1.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/spinner-DXjgT_d6.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/_arrayReduce-DV4IVFuG.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/startCase-RfubwhHM.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/strings-DoNzvBC8.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/command-hjwnCrLr.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/popover-y-4eU0xo.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/useRunCells-DyCvt_J0.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/copy-CvoiXuJX.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/copy-4VJP-N0g.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/copy-icon-DNw8yyV3.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/mode-BvhOdC_B.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/purify.es-Cz-BfAJO.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/RenderHTML-BPePlDKV.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/table-D7dxF_z5.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/tabs-DmZtZQ_N.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/useAsyncData-CXeJJDVW.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/useIframeCapabilities-CE7UrR0d.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/error-banner-C8bnn_Oj.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/formats-B6WeWt9C.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/useTheme-C1t46HlN.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/en-US-D9Lph-mE.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/isValid-CJoeYwPo.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/maps-BGCWjJqb.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/shim-CL-N1TlJ.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/download-3twj9Xwh.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/extends-BUnZS06R.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/emotion-is-prop-valid.esm-jr96H-64.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/useDateFormatter-Bt93nQ51.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/range-ZclXTdAh.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/table-CTK995oK.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/Output-nN1GOw3k.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/name-cell-input-DFksRedA.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/useHotkey-DWz-THL8.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dist-ByBamzbc.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dist-BqQuenSr.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dist-CA2lBgvV.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dist-CdeBdpnu.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dist-DLJRvE7V.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dist-BYOmBsk_.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dist-DyBtC3F_.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dist-BWGrOCqz.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dist-CUrxoONf.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dist-CdaKSxCx.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dist-BTy2AO2F.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dist-Bf-v2eRP.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dist-BMjSE6I1.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/apl-BbjuiDsS.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/asciiarmor-DTXJDFvM.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/asn1-By269rpU.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/brainfuck-Bcb3sDkN.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/clike-D4Hc6kDf.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/clojure-Di966kl0.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/cmake-EdqYjU-h.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/cobol-CfB_KfUl.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/coffeescript-CZnv20P1.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/commonlisp-B_wA9NNL.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/crystal-B5VE-DHo.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/css-CikpO4hp.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/cypher-DAN695K7.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/d-Cp2O9KNQ.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/diff-CaYK6FdG.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dtd-CKpjjiwC.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dylan-BwFScnVi.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/ecl-DRplsGLw.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/eiffel-Uz6uj6V8.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/elm-W_885aoq.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/erlang-Dm0JOfW3.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/simple-mode-H9lcpICo.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/factor-Cv1PFcda.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/forth-B_l0qIWF.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/fortran-CLxZdPOJ.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/gas-CWKXfdKr.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/gherkin-DlSGfHGe.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/groovy-CgF94U6E.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/haskell-D8PgguQh.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/haxe-GK8_kbF8.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/idl-Q7A7KWLA.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/javascript-CyIGUINn.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/julia-CQO0ko_c.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/livescript-CmgdKnEH.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/lua-mT6czOLr.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/mathematica-yr8Kagso.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/mbox-DwCdX69t.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/mirc-D24moCA0.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/mllike-1RsOiz7E.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/modelica-Bmw70I7C.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/mscgen-Dvk53jZ9.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/mumps-CuBXsA1c.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/nsis-P2ivpou9.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/ntriples-CFrQmJZ8.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/octave-BE_1B5hT.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/oz-B8qIV9R9.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/pascal-Dm4iZfnp.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/perl-DuC7Sc1M.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/pig-Dj3wv73m.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/powershell-CJYdAA3Z.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/properties-CPd1j9nt.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/protobuf-BD6S47qV.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/pug-BEDx7tiF.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/puppet-BRGJzdBr.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/python--KWNfsxx.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/q-KhF-lSPY.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/r-Casg9NL_.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/rpm-CLm8BZN9.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/ruby-kjKq0O38.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/sas-CNUs9bYJ.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/scheme-H3s5l6ia.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/shell-YvTPydQ4.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/sieve-609IkA1k.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/smalltalk-D3NOidyD.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/sparql-CC3YRBhS.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/stylus-DanbRWv8.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/swift-qtGHoPyl.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/tcl-0XlfOish.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/textile-BsUNa0ba.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/toml-BkvbWdmE.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/troff-BM7wyERf.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/ttcn-cfg-6rqcHSj6.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/ttcn-In-Os3qL.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/turtle-N2LAl97c.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/vb-CHmuFJt3.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/vbscript-DwRleoLn.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/velocity-DK0DZeo3.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/verilog-n25-NWOh.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/vhdl-DJ2vn3A6.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/webidl-BsEgPfe4.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/xquery-Cn6JUpeM.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/yacas-ZFTwhpzI.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/z80-Ct8aYSc-.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/esm-BwqUR0TG.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/objectWithoutPropertiesLoose-DuRO3TFS.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/esm-DWtLTXrW.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/trash-mOekSI_N.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/ConsoleOutput-Dv7htISD.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/icons-DNkkeQqC.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/add-missing-import-CMKdLyLj.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/blob-ISoY06EG.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/add-cell-with-ai-B-hltL9V.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/chart-no-axes-column-C14EHesU.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/square-function-zb2K8NSn.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/spec-CBVnxwfI.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/focus-DkcYPAN0.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/useInstallPackage-CQfcI_AS.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/column-preview-DNqIAgxs.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/useAddCell-f9BZ2_7O.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/toggle-D182En97.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/api-DvkfrUs5.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/globals-BbFlbqp7.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/share-KKyHVEcH.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/dist-B5o2gLy7.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/memoize-DhF8x4Aa.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/_toKey-16owuO_q.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/_baseSet-L2qemYhz.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/utilities.esm-Bmk5DH-t.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/floating-outline-DRYzI4KS.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/eye-off-B1gsplPc.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/plus-DVSnLdy5.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/readonly-python-code-Dr2-5Hjq.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/file-video-camera-BakM8DrE.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/file-text-br2BVDBF.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/file-D9scEdAT.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/types-m5vJOc8S.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/label-DoQ8dPQj.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/form-C4OqdpTP.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/textarea-DxQAjCBZ.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/circle-x-65ujNh_O.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/refresh-ccw-DFz7B_fr.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/trash-2-YwvEZLT8.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/form-CYnSp8Xw.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/field-LInelSvU.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/switch-CNBsJN9T.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/useBoolean-D47R73oR.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/useDeepCompareMemoize-CGfWpvqN.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/LazyAnyLanguageCodeMirror-BmYv6_Y6.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/types-PohSL97i.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/prop-types-CElKCMhv.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/es-IayDfy8U.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/VisuallyHidden-fFcUDWss.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/_baseFlatten-ViL-mfkw.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/get-BUGWIXZE.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/hasIn-BgJKauE7.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/_basePickBy-CSDa7ReR.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/pick-BQzWKfma.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/square-C2sucLEB.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/code-xml-tuXFIdrH.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/download-BYnrx3yk.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/globe-CocuQrDy.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/send-Cda8V3YD.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/refresh-cw-CFk1MA73.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/settings-DukM6PkA.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/triangle-alert-BBtcXh_3.js">
+    <link rel="modulepreload" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/bundle.esm-DtrWSlr6.js">
+    <link rel="stylesheet" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/cells-BvrC6Bsv.css">
+    <link rel="stylesheet" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/Output-j3zW187k.css">
+    <link rel="stylesheet" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/ConsoleOutput-BFFTcC5Y.css">
+    <link rel="stylesheet" crossorigin crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.18.0/dist/assets/index-DWYaH39W.css">
+  
+<script data-marimo="true">
+    window.__MARIMO_STATIC__ = {};
+    window.__MARIMO_STATIC__.files = {};
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <!-- This is a portal for the data editor to render in -->
+    <div id="portal" data-testid="glide-portal" style="position: fixed; left: 0; top: 0; z-index: 9999"></div>
+    <script data-marimo="true">
+      window.__MARIMO_MOUNT_CONFIG__ = {
+            "filename": "lab3_4.py",
+            "mode": "read",
+            "version": "0.18.0",
+            "serverToken": "static",
+            "config": {"ai": {"models": {"custom_models": [], "displayed_models": []}}, "completion": {"activate_on_typing": true, "copilot": false}, "diagnostics": {"sql_linter": true}, "display": {"cell_output": "above", "code_editor_font_size": 16, "dataframes": "rich", "default_table_max_columns": 50, "default_table_page_size": 10, "default_width": "medium", "reference_highlighting": false, "theme": "light"}, "formatting": {"line_length": 79}, "keymap": {"overrides": {}, "preset": "default"}, "language_servers": {"pylsp": {"enable_flake8": false, "enable_mypy": true, "enable_pydocstyle": false, "enable_pyflakes": false, "enable_pylint": false, "enable_ruff": true, "enabled": false}}, "mcp": {"mcpServers": {}, "presets": []}, "package_management": {"manager": "uv"}, "runtime": {"auto_instantiate": false, "auto_reload": "off", "default_sql_output": "auto", "on_cell_change": "autorun", "output_max_bytes": 8000000, "reactive_tests": true, "std_stream_max_bytes": 1000000, "watcher_on_save": "lazy"}, "save": {"autosave": "after_delay", "autosave_delay": 1000, "format_on_save": false}, "server": {"browser": "default", "follow_symlink": false}, "snippets": {"custom_paths": [], "include_default_snippets": true}},
+            "configOverrides": {},
+            "appConfig": {"sql_output": "auto", "width": "medium"},
+            "view": {"showAppCode": true},
+            "notebook": {"cells": [{"code": "# Initialization code that runs before all other cells\nimport marimo as mo\nimport numpy as np", "code_hash": "1462232adb6ea65e85df0b134031bd5e", "config": {"column": null, "disabled": false, "hide_code": false}, "id": "setup", "name": "setup"}, {"code": "mo.md(r\"\"\"\n# Q1\n\"\"\")", "code_hash": "8fb4c098b0558bfc0469564cc532214d", "config": {"column": null, "disabled": false, "hide_code": true}, "id": "Hbol", "name": "_"}, {"code": "x = np.array([[1, 2], [3, 4]])", "code_hash": "03617c0fd8d8324071260e6fb0d6024c", "config": {"column": null, "disabled": false, "hide_code": false}, "id": "MJUe", "name": "_"}, {"code": "mo.md(r\"\"\"\n## 1) Row swapping\n\"\"\")", "code_hash": "d4fed6bdb08afebc50e4b26461781aed", "config": {"column": null, "disabled": false, "hide_code": true}, "id": "vblA", "name": "_"}, {"code": "def row_swap(matrix, row1, row2):\n    \"\"\"Swap two rows of a matrix.\"\"\"\n    matrix[[row1, row2]] = matrix[[row2, row1]]\n    return matrix", "code_hash": "ba72249b91dc095b02b82a49426c5ece", "config": {"column": null, "disabled": false, "hide_code": false}, "id": "bkHC", "name": "*row_swap"}, {"code": "row_swap(x, 0, 1)", "code_hash": "5b2fa384032f432b5501aa58696a5ffc", "config": {"column": null, "disabled": false, "hide_code": false}, "id": "lEQa", "name": "_"}, {"code": "mo.md(r\"\"\"\n## b) Row scaling\n\"\"\")", "code_hash": "b73c94ac885dcba1365b83d247385e9f", "config": {"column": null, "disabled": false, "hide_code": true}, "id": "PKri", "name": "_"}, {"code": "def row_scale(matrix, row, scale):\n    \"\"\"Scale a row of a matrix by a given factor.\"\"\"\n    matrix[row] = matrix[row] * scale\n    return matrix", "code_hash": "b680c63742d09237bfad59b4451911ff", "config": {"column": null, "disabled": false, "hide_code": false}, "id": "Xref", "name": "*row_scale"}, {"code": "row_scale(x, 0, 5)", "code_hash": "2240e9eb7b2709aacf0672a4aec51ae3", "config": {"column": null, "disabled": false, "hide_code": false}, "id": "SFPL", "name": "_"}, {"code": "mo.md(r\"\"\"\n## c) Row addition\n\"\"\")", "code_hash": "66704e689f8755e19cb1cb6291c98465", "config": {"column": null, "disabled": false, "hide_code": true}, "id": "BYtC", "name": "_"}, {"code": "def row_add(matrix, row1, row2, scale=1):\n    \"\"\"Add a scaled version of one row to another row.\"\"\"\n    matrix[row1] = matrix[row1] + matrix[row2] * scale\n    return matrix", "code_hash": "2ad7e7b47a18bc4145768e9c18bb4f07", "config": {"column": null, "disabled": false, "hide_code": false}, "id": "RGSE", "name": "*row_add"}, {"code": "row_add(x, 1, 0, 2)", "code_hash": "80f4b63f4b44536883429723bb0eb7e7", "config": {"column": null, "disabled": false, "hide_code": false}, "id": "Kclp", "name": "_"}, {"code": "mo.md(r\"\"\"\n# Q2\n\"\"\")", "code_hash": "1eda1ea3617662482fdb9c51cd617760", "config": {"column": null, "disabled": false, "hide_code": true}, "id": "emfo", "name": "_"}, {"code": "system1 = np.array(\n    [[4, -1, 2, 3, 20], [0, -2, 7, -4, -7], [0, 0, 6, 5, 4], [0, 0, 0, 3, 6]]\n)\nsystem2 = np.array(\n    [[2, 0, 0, 0, 6], [-1, 4, 0, 0, 5], [3, -2, -1, 0, 4], [1, -2, 6, 3, 2]]\n)\nsystem3 = np.array(\n    [\n        [2, 5, 0, -4, 6],\n        [-4, -4, -3, 7, 36],\n        [-6, -3, -7, -6, 35],\n        [-1, 2, -6, 5, 63],\n    ]\n)", "code_hash": "87b98bd92763a934a1169928876b054e", "config": {"column": null, "disabled": false, "hide_code": false}, "id": "Hstk", "name": "_"}, {"code": "mo.md(r\"\"\"\n## a) Row reduction\n\"\"\")", "code_hash": "ed30c1db8d385e84a1bc844d500e47c7", "config": {"column": null, "disabled": false, "hide_code": true}, "id": "nWHF", "name": "_"}, {"code": "def row_reduce(matrix):\n    \"\"\"Perform row reduction on a matrix.\"\"\"\n    matrix = matrix.astype(float)  # Ensure we are working with floats\n    rows, cols = matrix.shape\n\n    for r in range(rows):\n        # Remove 0 from pivots\n        if matrix[r, r] == 0:\n            for r2 in range(r + 1, rows):\n                if matrix[r2, r] != 0:\n                    row_swap(matrix, r, r2)\n                    break\n        # Convert to upper triangular form\n        for r2 in range(r + 1, rows):\n            row_add(matrix, r2, r, -matrix[r2, r] / matrix[r, r])\n    return matrix", "code_hash": "d8af29306133abd2a77de0b13d06b3dc", "config": {"column": null, "disabled": false, "hide_code": false}, "id": "iLit", "name": "*row_reduce"}, {"code": "row_reduce(system3)", "code_hash": "9d839cc08b99ae2d4b53f7f2a206b8b0", "config": {"column": null, "disabled": false, "hide_code": false}, "id": "ZHCJ", "name": "_"}, {"code": "mo.md(r\"\"\"\n## b) Back substitution\n\"\"\")", "code_hash": "755ac8471d46e9011d6c247217fa52dd", "config": {"column": null, "disabled": false, "hide_code": true}, "id": "ROlb", "name": "_"}, {"code": "def back_substitution(matrix):\n    \"\"\"Perform back substitution on a row-reduced matrix.\"\"\"\n    rows, cols = matrix.shape\n    solution = np.zeros(rows)\n\n    for r in range(rows - 1, -1, -1):\n        solution[r] = (\n            matrix[r, -1] - np.sum(matrix[r, r + 1 : cols - 1] * solution[r + 1 :])\n        ) / matrix[r, r]\n\n    return solution", "code_hash": "92fa88d74b7f1dfb5b121f5c39b9bd81", "config": {"column": null, "disabled": false, "hide_code": false}, "id": "qnkX", "name": "*back_substitution"}, {"code": "back_substitution(system1)", "code_hash": "3acb562b7e28c607844298665324021f", "config": {"column": null, "disabled": false, "hide_code": false}, "id": "TqIu", "name": "_"}, {"code": "mo.md(r\"\"\"\n## c) Forward substitution\n\"\"\")", "code_hash": "55c55bba2c26653e1600efeb42d2dda1", "config": {"column": null, "disabled": false, "hide_code": true}, "id": "Vxnm", "name": "_"}, {"code": "def forward_substitution(matrix):\n    \"\"\"Perform forward substitution on a row-reduced matrix.\"\"\"\n    rows, cols = matrix.shape\n    solution = np.zeros(rows)\n\n    for r in range(rows):\n        solution[r] = (matrix[r, -1] - np.sum(matrix[r, :r] * solution[:r])) / matrix[\n            r, r\n        ]\n\n    return solution", "code_hash": "ce874d3a15dbead8c412aa11da8ad7cf", "config": {"column": null, "disabled": false, "hide_code": false}, "id": "DnEU", "name": "*forward_substitution"}, {"code": "forward_substitution(system2)", "code_hash": "4885bc8b390463cc5f7d96172bc96fe2", "config": {"column": null, "disabled": false, "hide_code": false}, "id": "ulZA", "name": "_"}, {"code": "mo.md(r\"\"\"\n# Q3\n\"\"\")", "code_hash": "cbd91eec2d707c4fa21b966bc340fd85", "config": {"column": null, "disabled": false, "hide_code": true}, "id": "ecfG", "name": "_"}, {"code": "def solve_linear_system(A, b):\n    return back_substitution(row_reduce(np.column_stack((A, b))))", "code_hash": "474e4147fa0ff837499b537a1c1845d6", "config": {"column": null, "disabled": false, "hide_code": false}, "id": "Pvdt", "name": "*solve_linear_system"}, {"code": "solve_linear_system(\n    np.array([[2, 5, 0, -4], [-4, -4, -3, 7], [-6, -3, -7, -6], [-1, 2, -6, 5]]),\n    np.array([6, 36, 35, 63]),\n)", "code_hash": "53be3918816187d921f2c69701956151", "config": {"column": null, "disabled": false, "hide_code": false}, "id": "ZBYS", "name": "_"}, {"code": "", "code_hash": null, "config": {"column": null, "disabled": false, "hide_code": false}, "id": "aLJB", "name": "_"}], "metadata": {"marimo_version": "0.18.0"}, "version": "1"},
+            "session": {"cells": [{"code_hash": "1462232adb6ea65e85df0b134031bd5e", "console": [], "id": "setup", "outputs": [{"data": {"text/plain": ""}, "type": "data"}]}, {"code_hash": "8fb4c098b0558bfc0469564cc532214d", "console": [], "id": "Hbol", "outputs": [{"data": {"text/markdown": "\u003Cspan class=\"markdown prose dark:prose-invert contents\"\u003E\u003Ch1 id=\"q1\"\u003EQ1\u003C/h1\u003E\u003C/span\u003E"}, "type": "data"}]}, {"code_hash": "03617c0fd8d8324071260e6fb0d6024c", "console": [], "id": "MJUe", "outputs": [{"data": {"text/plain": ""}, "type": "data"}]}, {"code_hash": "d4fed6bdb08afebc50e4b26461781aed", "console": [], "id": "vblA", "outputs": [{"data": {"text/markdown": "\u003Cspan class=\"markdown prose dark:prose-invert contents\"\u003E\u003Ch2 id=\"1-row-swapping\"\u003E1) Row swapping\u003C/h2\u003E\u003C/span\u003E"}, "type": "data"}]}, {"code_hash": "ba72249b91dc095b02b82a49426c5ece", "console": [], "id": "bkHC", "outputs": [{"data": {"text/plain": ""}, "type": "data"}]}, {"code_hash": "5b2fa384032f432b5501aa58696a5ffc", "console": [], "id": "lEQa", "outputs": [{"data": {"text/html": "\u003Cpre class='text-xs'\u003Earray([[3, 4],\n       [1, 2]])\u003C/pre\u003E"}, "type": "data"}]}, {"code_hash": "b73c94ac885dcba1365b83d247385e9f", "console": [], "id": "PKri", "outputs": [{"data": {"text/markdown": "\u003Cspan class=\"markdown prose dark:prose-invert contents\"\u003E\u003Ch2 id=\"b-row-scaling\"\u003Eb) Row scaling\u003C/h2\u003E\u003C/span\u003E"}, "type": "data"}]}, {"code_hash": "b680c63742d09237bfad59b4451911ff", "console": [], "id": "Xref", "outputs": [{"data": {"text/plain": ""}, "type": "data"}]}, {"code_hash": "2240e9eb7b2709aacf0672a4aec51ae3", "console": [], "id": "SFPL", "outputs": [{"data": {"text/html": "\u003Cpre class='text-xs'\u003Earray([[15, 20],\n       [ 1,  2]])\u003C/pre\u003E"}, "type": "data"}]}, {"code_hash": "66704e689f8755e19cb1cb6291c98465", "console": [], "id": "BYtC", "outputs": [{"data": {"text/markdown": "\u003Cspan class=\"markdown prose dark:prose-invert contents\"\u003E\u003Ch2 id=\"c-row-addition\"\u003Ec) Row addition\u003C/h2\u003E\u003C/span\u003E"}, "type": "data"}]}, {"code_hash": "2ad7e7b47a18bc4145768e9c18bb4f07", "console": [], "id": "RGSE", "outputs": [{"data": {"text/plain": ""}, "type": "data"}]}, {"code_hash": "80f4b63f4b44536883429723bb0eb7e7", "console": [], "id": "Kclp", "outputs": [{"data": {"text/html": "\u003Cpre class='text-xs'\u003Earray([[15, 20],\n       [31, 42]])\u003C/pre\u003E"}, "type": "data"}]}, {"code_hash": "1eda1ea3617662482fdb9c51cd617760", "console": [], "id": "emfo", "outputs": [{"data": {"text/markdown": "\u003Cspan class=\"markdown prose dark:prose-invert contents\"\u003E\u003Ch1 id=\"q2\"\u003EQ2\u003C/h1\u003E\u003C/span\u003E"}, "type": "data"}]}, {"code_hash": "87b98bd92763a934a1169928876b054e", "console": [], "id": "Hstk", "outputs": [{"data": {"text/plain": ""}, "type": "data"}]}, {"code_hash": "ed30c1db8d385e84a1bc844d500e47c7", "console": [], "id": "nWHF", "outputs": [{"data": {"text/markdown": "\u003Cspan class=\"markdown prose dark:prose-invert contents\"\u003E\u003Ch2 id=\"a-row-reduction\"\u003Ea) Row reduction\u003C/h2\u003E\u003C/span\u003E"}, "type": "data"}]}, {"code_hash": "d8af29306133abd2a77de0b13d06b3dc", "console": [], "id": "iLit", "outputs": [{"data": {"text/plain": ""}, "type": "data"}]}, {"code_hash": "9d839cc08b99ae2d4b53f7f2a206b8b0", "console": [], "id": "ZHCJ", "outputs": [{"data": {"text/html": "\u003Cpre class='text-xs'\u003Earray([[  2.  ,   5.  ,   0.  ,  -4.  ,   6.  ],\n       [  0.  ,   6.  ,  -3.  ,  -1.  ,  48.  ],\n       [  0.  ,   0.  ,  -1.  , -16.  , -43.  ],\n       [  0.  ,   0.  ,   0.  ,  63.75, 191.25]])\u003C/pre\u003E"}, "type": "data"}]}, {"code_hash": "755ac8471d46e9011d6c247217fa52dd", "console": [], "id": "ROlb", "outputs": [{"data": {"text/markdown": "\u003Cspan class=\"markdown prose dark:prose-invert contents\"\u003E\u003Ch2 id=\"b-back-substitution\"\u003Eb) Back substitution\u003C/h2\u003E\u003C/span\u003E"}, "type": "data"}]}, {"code_hash": "92fa88d74b7f1dfb5b121f5c39b9bd81", "console": [], "id": "qnkX", "outputs": [{"data": {"text/plain": ""}, "type": "data"}]}, {"code_hash": "3acb562b7e28c607844298665324021f", "console": [], "id": "TqIu", "outputs": [{"data": {"text/html": "\u003Cpre class='text-xs'\u003Earray([ 3., -4., -1.,  2.])\u003C/pre\u003E"}, "type": "data"}]}, {"code_hash": "55c55bba2c26653e1600efeb42d2dda1", "console": [], "id": "Vxnm", "outputs": [{"data": {"text/markdown": "\u003Cspan class=\"markdown prose dark:prose-invert contents\"\u003E\u003Ch2 id=\"c-forward-substitution\"\u003Ec) Forward substitution\u003C/h2\u003E\u003C/span\u003E"}, "type": "data"}]}, {"code_hash": "ce874d3a15dbead8c412aa11da8ad7cf", "console": [], "id": "DnEU", "outputs": [{"data": {"text/plain": ""}, "type": "data"}]}, {"code_hash": "4885bc8b390463cc5f7d96172bc96fe2", "console": [], "id": "ulZA", "outputs": [{"data": {"text/html": "\u003Cpre class='text-xs'\u003Earray([ 3.,  2.,  1., -1.])\u003C/pre\u003E"}, "type": "data"}]}, {"code_hash": "cbd91eec2d707c4fa21b966bc340fd85", "console": [], "id": "ecfG", "outputs": [{"data": {"text/markdown": "\u003Cspan class=\"markdown prose dark:prose-invert contents\"\u003E\u003Ch1 id=\"q3\"\u003EQ3\u003C/h1\u003E\u003C/span\u003E"}, "type": "data"}]}, {"code_hash": "474e4147fa0ff837499b537a1c1845d6", "console": [], "id": "Pvdt", "outputs": [{"data": {"text/plain": ""}, "type": "data"}]}, {"code_hash": "53be3918816187d921f2c69701956151", "console": [], "id": "ZBYS", "outputs": [{"data": {"text/html": "\u003Cpre class='text-xs'\u003Earray([-6.,  6., -5.,  3.])\u003C/pre\u003E"}, "type": "data"}]}, {"code_hash": null, "console": [], "id": "aLJB", "outputs": [{"data": {"text/plain": ""}, "type": "data"}]}], "metadata": {"marimo_version": "0.18.0"}, "version": "1"},
+            "runtimeConfig": null,
+        };
+    </script>
+  
+<marimo-code hidden="">
+    import%20marimo%0A%0A__generated_with%20%3D%20%220.18.0%22%0Aapp%20%3D%20marimo.App(width%3D%22medium%22)%0A%0Awith%20app.setup%3A%0A%20%20%20%20%23%20Initialization%20code%20that%20runs%20before%20all%20other%20cells%0A%20%20%20%20import%20marimo%20as%20mo%0A%20%20%20%20import%20numpy%20as%20np%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20_()%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%20Q1%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_()%3A%0A%20%20%20%20x%20%3D%20np.array(%5B%5B1%2C%202%5D%2C%20%5B3%2C%204%5D%5D)%0A%20%20%20%20return%20(x%2C)%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20_()%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%23%201)%20Row%20swapping%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.function%0Adef%20row_swap(matrix%2C%20row1%2C%20row2)%3A%0A%20%20%20%20%22%22%22Swap%20two%20rows%20of%20a%20matrix.%22%22%22%0A%20%20%20%20matrix%5B%5Brow1%2C%20row2%5D%5D%20%3D%20matrix%5B%5Brow2%2C%20row1%5D%5D%0A%20%20%20%20return%20matrix%0A%0A%0A%40app.cell%0Adef%20_(x)%3A%0A%20%20%20%20row_swap(x%2C%200%2C%201)%0A%20%20%20%20return%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20_()%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%23%20b)%20Row%20scaling%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.function%0Adef%20row_scale(matrix%2C%20row%2C%20scale)%3A%0A%20%20%20%20%22%22%22Scale%20a%20row%20of%20a%20matrix%20by%20a%20given%20factor.%22%22%22%0A%20%20%20%20matrix%5Brow%5D%20%3D%20matrix%5Brow%5D%20*%20scale%0A%20%20%20%20return%20matrix%0A%0A%0A%40app.cell%0Adef%20_(x)%3A%0A%20%20%20%20row_scale(x%2C%200%2C%205)%0A%20%20%20%20return%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20_()%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%23%20c)%20Row%20addition%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.function%0Adef%20row_add(matrix%2C%20row1%2C%20row2%2C%20scale%3D1)%3A%0A%20%20%20%20%22%22%22Add%20a%20scaled%20version%20of%20one%20row%20to%20another%20row.%22%22%22%0A%20%20%20%20matrix%5Brow1%5D%20%3D%20matrix%5Brow1%5D%20%2B%20matrix%5Brow2%5D%20*%20scale%0A%20%20%20%20return%20matrix%0A%0A%0A%40app.cell%0Adef%20_(x)%3A%0A%20%20%20%20row_add(x%2C%201%2C%200%2C%202)%0A%20%20%20%20return%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20_()%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%20Q2%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_()%3A%0A%20%20%20%20system1%20%3D%20np.array(%0A%20%20%20%20%20%20%20%20%5B%5B4%2C%20-1%2C%202%2C%203%2C%2020%5D%2C%20%5B0%2C%20-2%2C%207%2C%20-4%2C%20-7%5D%2C%20%5B0%2C%200%2C%206%2C%205%2C%204%5D%2C%20%5B0%2C%200%2C%200%2C%203%2C%206%5D%5D%0A%20%20%20%20)%0A%20%20%20%20system2%20%3D%20np.array(%0A%20%20%20%20%20%20%20%20%5B%5B2%2C%200%2C%200%2C%200%2C%206%5D%2C%20%5B-1%2C%204%2C%200%2C%200%2C%205%5D%2C%20%5B3%2C%20-2%2C%20-1%2C%200%2C%204%5D%2C%20%5B1%2C%20-2%2C%206%2C%203%2C%202%5D%5D%0A%20%20%20%20)%0A%20%20%20%20system3%20%3D%20np.array(%0A%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20%5B2%2C%205%2C%200%2C%20-4%2C%206%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%5B-4%2C%20-4%2C%20-3%2C%207%2C%2036%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%5B-6%2C%20-3%2C%20-7%2C%20-6%2C%2035%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%5B-1%2C%202%2C%20-6%2C%205%2C%2063%5D%2C%0A%20%20%20%20%20%20%20%20%5D%0A%20%20%20%20)%0A%20%20%20%20return%20system1%2C%20system2%2C%20system3%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20_()%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%23%20a)%20Row%20reduction%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.function%0Adef%20row_reduce(matrix)%3A%0A%20%20%20%20%22%22%22Perform%20row%20reduction%20on%20a%20matrix.%22%22%22%0A%20%20%20%20matrix%20%3D%20matrix.astype(float)%20%20%23%20Ensure%20we%20are%20working%20with%20floats%0A%20%20%20%20rows%2C%20cols%20%3D%20matrix.shape%0A%0A%20%20%20%20for%20r%20in%20range(rows)%3A%0A%20%20%20%20%20%20%20%20%23%20Remove%200%20from%20pivots%0A%20%20%20%20%20%20%20%20if%20matrix%5Br%2C%20r%5D%20%3D%3D%200%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20for%20r2%20in%20range(r%20%2B%201%2C%20rows)%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20if%20matrix%5Br2%2C%20r%5D%20!%3D%200%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20row_swap(matrix%2C%20r%2C%20r2)%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20break%0A%20%20%20%20%20%20%20%20%23%20Convert%20to%20upper%20triangular%20form%0A%20%20%20%20%20%20%20%20for%20r2%20in%20range(r%20%2B%201%2C%20rows)%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20row_add(matrix%2C%20r2%2C%20r%2C%20-matrix%5Br2%2C%20r%5D%20%2F%20matrix%5Br%2C%20r%5D)%0A%20%20%20%20return%20matrix%0A%0A%0A%40app.cell%0Adef%20_(system3)%3A%0A%20%20%20%20row_reduce(system3)%0A%20%20%20%20return%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20_()%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%23%20b)%20Back%20substitution%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.function%0Adef%20back_substitution(matrix)%3A%0A%20%20%20%20%22%22%22Perform%20back%20substitution%20on%20a%20row-reduced%20matrix.%22%22%22%0A%20%20%20%20rows%2C%20cols%20%3D%20matrix.shape%0A%20%20%20%20solution%20%3D%20np.zeros(rows)%0A%0A%20%20%20%20for%20r%20in%20range(rows%20-%201%2C%20-1%2C%20-1)%3A%0A%20%20%20%20%20%20%20%20solution%5Br%5D%20%3D%20(%0A%20%20%20%20%20%20%20%20%20%20%20%20matrix%5Br%2C%20-1%5D%20-%20np.sum(matrix%5Br%2C%20r%20%2B%201%20%3A%20cols%20-%201%5D%20*%20solution%5Br%20%2B%201%20%3A%5D)%0A%20%20%20%20%20%20%20%20)%20%2F%20matrix%5Br%2C%20r%5D%0A%0A%20%20%20%20return%20solution%0A%0A%0A%40app.cell%0Adef%20_(system1)%3A%0A%20%20%20%20back_substitution(system1)%0A%20%20%20%20return%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20_()%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%23%20c)%20Forward%20substitution%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.function%0Adef%20forward_substitution(matrix)%3A%0A%20%20%20%20%22%22%22Perform%20forward%20substitution%20on%20a%20row-reduced%20matrix.%22%22%22%0A%20%20%20%20rows%2C%20cols%20%3D%20matrix.shape%0A%20%20%20%20solution%20%3D%20np.zeros(rows)%0A%0A%20%20%20%20for%20r%20in%20range(rows)%3A%0A%20%20%20%20%20%20%20%20solution%5Br%5D%20%3D%20(matrix%5Br%2C%20-1%5D%20-%20np.sum(matrix%5Br%2C%20%3Ar%5D%20*%20solution%5B%3Ar%5D))%20%2F%20matrix%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20r%2C%20r%0A%20%20%20%20%20%20%20%20%5D%0A%0A%20%20%20%20return%20solution%0A%0A%0A%40app.cell%0Adef%20_(system2)%3A%0A%20%20%20%20forward_substitution(system2)%0A%20%20%20%20return%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20_()%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%20Q3%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.function%0Adef%20solve_linear_system(A%2C%20b)%3A%0A%20%20%20%20return%20back_substitution(row_reduce(np.column_stack((A%2C%20b))))%0A%0A%0A%40app.cell%0Adef%20_()%3A%0A%20%20%20%20solve_linear_system(%0A%20%20%20%20%20%20%20%20np.array(%5B%5B2%2C%205%2C%200%2C%20-4%5D%2C%20%5B-4%2C%20-4%2C%20-3%2C%207%5D%2C%20%5B-6%2C%20-3%2C%20-7%2C%20-6%5D%2C%20%5B-1%2C%202%2C%20-6%2C%205%5D%5D)%2C%0A%20%20%20%20%20%20%20%20np.array(%5B6%2C%2036%2C%2035%2C%2063%5D)%2C%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_()%3A%0A%20%20%20%20return%0A%0A%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20app.run()%0A
+</marimo-code>
+
+<marimo-code-hash hidden="">077d0c65c6488b332edb0bea3624f91b</marimo-code-hash>
+</body>
+</html>
